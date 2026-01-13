@@ -2,7 +2,6 @@ trigger:
   branches:
     include:
       - main
-      - feat/setup
 
 pool:
   name: ec2-self-hosted
@@ -18,7 +17,7 @@ parameters:
 
 variables:
   dockerHubNamespace: 'khatab24'
-  dockerRegistryServiceConnection: 'dockerhub-service-conn'
+  dockerRegistryServiceConnection: 'dockerhub-service-connection'
   buildId: $(Build.BuildId)
 
 stages:
@@ -144,9 +143,7 @@ stages:
           echo "Installing Trivy..."
           curl -sfL https://raw.githubusercontent.com/aquasecurity/trivy/main/contrib/install.sh | sh
         fi
-
         export PATH=$PATH:$(pwd)/bin
-
         echo "Scanning the image..."
         trivy image --exit-code 0 --severity HIGH,CRITICAL --no-progress $(dockerHubNamespace)/feedback-frontend:$(Build.BuildId)
 

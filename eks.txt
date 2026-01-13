@@ -9,7 +9,7 @@ eksctl create cluster \
   --managed \
   --ssh-access \
   --ssh-public-key agent \
-  --tags "env=dev,owner=ahmed"
+  --tags "env=dev,owner=Khatab"
 
 
 eksctl delete cluster --name eks-stagging-cluster --region us-east-1
